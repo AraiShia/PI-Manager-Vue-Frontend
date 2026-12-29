@@ -23,3 +23,34 @@ build/
 
 # VSCode Counter 插件统计产物
 .VSCodeCounter/
+
+# 本地业务数据、签章、配置和导出文件
+/data/
+backend/data/
+backend/uploads/
+backend/config.json
+client/config/local_settings*.json
+**/system_config.json
+frontend/public/data/
+frontend/public/*seal*.png
+frontend/public/*signature*.png
+artifacts/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.xlsx
+!backend/templates/assets/template_ci.xlsx
+!backend/templates/assets/template_pi.xlsx
+!backend/templates/assets/template_pl.xlsx
+!backend/templates/assets/template_contract.xlsx
+*.xls
+*.xlsm
+*.zip
+*.bak
+*.key
+*.pem
+*.pfx
+.env
+.env.*
+!.env.example

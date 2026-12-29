@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 from typing import Optional, Dict, Any, List
 from datetime import datetime
+import os
 
 from app.database import get_db
 from models.customer import CrmCustomer
@@ -62,20 +63,13 @@ def _to_float(val: Any) -> float:
         return 0.0
 
 
-# 后端静态资源实际可访问的域名（生产环境）
-_ASSET_BASE = ""
+# 默认保留同源图片路径。独立部署图片服务时只配置公开地址。
+_ASSET_BASE = os.environ.get("PI_ASSET_BASE_URL", "").rstrip("/")
 
 
 def _absolute_url(request: Request, path: str) -> str:
-    """把后端静态相对路径 /images/xxx 升级成绝对 URL，
-    避免部署到不同域名（前端 Web/后端 API）时浏览器找不到资源。
-    """
-    if not path:
-        return ""
-    if path.startswith("http://") or path.startswith("https://") or path.startswith("data:"):
-        return path
-    if not path.startswith("/"):
-        return path
+    if not path or not path.startswith("/") or path.startswith("//"):
+        return path or ""
     return f"{_ASSET_BASE}{path}"
 
 

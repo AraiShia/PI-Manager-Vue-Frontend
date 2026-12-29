@@ -1,7 +1,5 @@
 const configuredOrigin = (import.meta.env.VITE_API_BASE_URL || '').trim()
-const SECURE_API_ORIGIN = /^https:\/\//i.test(configuredOrigin)
-  ? new URL(configuredOrigin).origin
-  : ''
+const SECURE_API_ORIGIN = configuredOrigin.match(/^https:\/\/[^/?#]+/i)?.[0] || ''
 const INSECURE_API_ORIGIN = SECURE_API_ORIGIN.replace(/^https:/i, 'http:')
 
 function upgradeUrl(value: string) {
